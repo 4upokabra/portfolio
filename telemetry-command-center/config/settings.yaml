@@ -1,0 +1,4 @@
+app:
+  environment: local
+  prom_url: http://localhost:9090
+  loki_url: http://localhost:3100

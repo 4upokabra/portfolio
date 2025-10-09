@@ -1,0 +1,2 @@
+"""Chat Sentinel application package."""
+

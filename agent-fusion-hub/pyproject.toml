@@ -1,0 +1,50 @@
+[tool.poetry]
+name = "agent-fusion-hub"
+version = "0.1.0"
+description = "LLM orchestration hub coordinating multiple specialist agents"
+authors = ["Новиков Михаил <kwispacc@gmail.com>"]
+readme = "README.md"
+packages = [{ include = "app" }]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+fastapi = "^0.111.0"
+uvicorn = { extras = ["standard"], version = "^0.30.0" }
+pydantic-settings = "^2.3.0"
+redis = "^5.0.4"
+aiokafka = "^0.10.0"
+httpx = "^0.27.0"
+opentelemetry-sdk = "^1.24.0"
+opentelemetry-instrumentation-fastapi = "^0.45b0"
+prometheus-client = "^0.20.0"
+python-dotenv = "^1.0.1"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.2.0"
+pytest-asyncio = "^0.23.7"
+httpx = { version = "^0.27.0", extras = ["cli"] }
+mypy = "^1.10.0"
+ruff = "^0.4.8"
+coverage = "^7.5.0"
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-q"
+testpaths = ["tests"]
+asyncio_mode = "strict"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.mypy]
+python_version = "3.11"
+warn_unused_configs = true
+disallow_untyped_defs = true
+strict_optional = true
+ignore_missing_imports = true
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
