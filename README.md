@@ -1,32 +1,44 @@
 # Portfolio Projects
 
-Этот репозиторий содержит демонстрационные проекты, показывающие стек и подходы к разработке. Каждый проект лежит в отдельной директории и имеет собственный `README` с деталями.
+Демонстрационные backend-сервисы на Python. Это каркасы: FastAPI, настройки через окружение и заглушки внешних API. Они показывают структуру кода, а не боевой деплой.
 
-## Навигация
+## Проекты
 
-- `agent-fusion-hub/` — платформа оркестрации LLM-агентов с FastAPI, очередями и мониторингом.
-- `chat-sentinel/` — мониторинг чатов Telegram/Slack с фильтрацией, дедупликацией и экспортами.
-- `delivery-flow-ops/` — высоконагруженный backend для управления релизами, квотами и очередями задач.
-- `llm-research-agent/` — сервис глубоких исследований с мультимодельной LLM-оркестрацией и отчётами.
-- `ops-insight-platform/` — платформа операционной аналитики с API, фоновой аналитикой и задачами.
-- `telemetry-command-center/` — центр наблюдаемости с коллекторами метрик/логов и API для инцидентов.
+- `agent-fusion-hub/` — HTTP API для регистрации агентов и запуска сценариев.
+- `chat-sentinel/` — API инцидентов из чатов и заготовки ботов Telegram/Slack.
+- `delivery-flow-ops/` — API релизов и Celery-воркер пайплайна.
+- `llm-research-agent/` — API постановки исследования и заглушки LLM-провайдеров.
+- `ops-insight-platform/` — API задач и квот, Celery-воркер.
+- `telemetry-command-center/` — API инцидентов и коллекторы-заглушки метрик и логов.
 
-Дополнительные директории:
+## Что есть в коде
 
-- `infra/`, `terraform/`, `ci/` — инфраструктурные примеры для конкретных проектов.
-- Общие конфигурации находятся в `config/` соответствующих проектов.
+- Python 3.11, FastAPI, Pydantic, Uvicorn.
+- Эндпоинт метрик на `prometheus-client` (это не дашборд Grafana).
+- В части сервисов в зависимостях Celery, Redis и PostgreSQL/SQLAlchemy. В демо состояние чаще лежит в памяти процесса.
+- Тесты `pytest`.
 
-## Стэк и инструменты
+Секретов в git нет. Ключи LLM и токены ботов читаются из окружения, по умолчанию пустые.
 
-- Языки и платформы: Python 3.11+, FastAPI, Celery, asyncio.
-- Базы и хранилища: PostgreSQL, Redis, ClickHouse (структура), Google Sheets API (экспорт).
-- LLM-провайдеры: DeepSeek, OpenAI GPT-4/4o, Google Gemini, Perplexity API (заглушки и архитектура).
-- Наблюдаемость: Prometheus, Grafana, Loki, Sentry, OpenTelemetry.
-- Качество: pytest, ruff, mypy, coverage, pre-commit.
+## Чего в репозитории нет
+
+Нет каталогов `infra/`, `terraform/` и `ci/`. Нет схем ClickHouse, дашбордов Grafana, фронтенда и Terraform-манифестов.
+
+## Roadmap
+
+Kafka, Terraform, ClickHouse, Grafana, Loki, gRPC, GraphQL и Next.js в этот список не входят как готовые части. В `agent-fusion-hub` пакет `aiokafka` указан в `pyproject.toml`, но продюсера или консьюмера в коде нет: есть только настройка `kafka_bootstrap_servers`.
 
 ## Запуск
 
-Все проекты настроены под Poetry: по желанию можно выполнить `poetry install` и запускать FastAPI через `uvicorn app.main:app`. В текущем демо-коде используются in-memory сервисы и заглушки — они показывают архитектуру и организацию кода, не требуют сложной инфраструктуры.
+Нужен [Poetry](https://python-poetry.org/). Из каталога проекта, где лежит `pyproject.toml`:
 
-Тесты запускаются командой `pytest` из директории проекта.
+```bash
+poetry install
+poetry run uvicorn app.main:app --reload
+poetry run pytest
+```
 
+Исключения по пути к приложению:
+
+- `delivery-flow-ops/services/api` и `ops-insight-platform/services/api` — тот же `uvicorn app.main:app`.
+- `telemetry-command-center/api` — `uvicorn app.main:app` из этого каталога.

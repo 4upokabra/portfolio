@@ -1,36 +1,25 @@
 # Chat Sentinel
 
-## Идея
-Система мониторинга командных чатов (Telegram/Slack) с правилами фильтрации, дедупликацией инцидентов и выгрузкой в аналитические представления.
+API инцидентов из командных чатов. Боты Telegram (`aiogram`) и Slack (`slack-bolt`) — заготовки: без токенов в окружении они не подключаются к сетям. Выгрузка в Google Sheets пишет событие в лог и никуда его не отправляет.
 
-## Ключевые инструменты
-- Python 3.11+
-- aiogram + Slack SDK
-- FastAPI как управляющее API
-- PostgreSQL + SQLAlchemy для хранения событий
-- Redis Streams для буферизации
-- Celery для асинхронной обработки
-- Google Sheets API для выгрузок и версионирования
-- Docker и docker-compose для запуска
-- Prometheus, Grafana, Loki, Sentry для наблюдаемости
-- pytest, mypy, ruff, pre-commit для качества
+## Стек в коде
 
-## Основные модули
-- `app/bots`: Telegram и Slack боты, подписка на события, правила фильтрации
-- `app/api`: REST API для управления правилами, просмотром событий и доступа
-- `app/pipelines`: обработка, дедупликация, маршрутизация уведомлений
-- `app/export`: интеграция с Google Sheets и BI-инструментами
-- `app/monitoring`: метрики, логирование, алёрты
-- `tests`: набор модульных и интеграционных тестов
+- Python 3.11, FastAPI, Pydantic
+- SQLAlchemy-модели и настройка PostgreSQL в конфиге
+- Celery и Redis указаны как брокер
+- `prometheus-client`
+- `pytest`
 
-## MVP-функциональность
-- Регистрация каналов и настройка фильтров
-- Нормализация и дедупликация входящих сообщений
-- Отправка оповещений ответственным + выгрузка в Google Sheets
-- Дашборд метрик и логов
+## Запуск
 
-## План развития
-- ML-приоритезация инцидентов
-- Коннекторы в Jira/ClickUp
-- Веб-интерфейс с аналитикой (Streamlit/Next.js)
+```bash
+poetry install
+poetry run uvicorn app.main:app --reload
+poetry run pytest
+```
 
+Токены ботов читаются из окружения с префиксом `CS_` (`CS_TELEGRAM_BOT_TOKEN`, `CS_SLACK_BOT_TOKEN`). В git их нет.
+
+## Roadmap
+
+Боевые коннекторы Telegram/Slack, настоящий экспорт в Google Sheets, Redis Streams, дашборд и веб-интерфейс в этом дереве не сделаны.
