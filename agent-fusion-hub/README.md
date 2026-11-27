@@ -1,36 +1,24 @@
 # Agent Fusion Hub
 
-## Идея
-Платформа для оркестрации потоков между несколькими LLM-агентами: планировщик задач, динамический выбор моделей, синхронизация контекста и визуальный контроль прогресса.
+HTTP API на FastAPI: регистрация агентов и запуск пошаговых сценариев. Состояние в этом демо хранится в памяти процесса. Внешние LLM не вызываются, пока не задан ключ в окружении.
 
-## Ключевые инструменты
-- Python 3.11+
-- FastAPI + WebSocket API
-- Асинхронные пайплайны на `asyncio`
-- Интеграции с DeepSeek, OpenAI GPT-4o, Google Gemini
-- Redis Streams / Kafka для обмена сообщениями между агентами
-- Vector store (pgvector / Weaviate) для хранения контекста
-- Frontend (Next.js) для визуализации прогресса и ручных вмешательств
-- Docker, docker-compose, GitHub Actions
-- Prometheus, Grafana, Sentry, OpenTelemetry
-- pytest, mypy, ruff, coverage, pre-commit
+## Стек в коде
 
-## Структура
-- `app/api`: FastAPI + WebSocket endpoints для управления агентами
-- `app/agents`: описание ролей, маршрутизация запросов, fallback-стратегии
-- `app/state`: работа с vector store и верификацией контекста
-- `app/flows`: декларативное описание пайплайнов
-- `app/monitoring`: метрики, трассировки
-- `tests/`: модульные, интеграционные, контрактные тесты
+- Python 3.11, FastAPI, Pydantic, Uvicorn
+- `prometheus-client` — эндпоинт метрик
+- `httpx`, `redis` и `opentelemetry-sdk` указаны в зависимостях
+- `pytest`
 
-## MVP-функциональность
-- Регистрация агентов (исследователь, писатель, проверяющий)
-- Планировщик, выполняющий задачи по шагам с возможностью ручного вмешательства
-- История и версии контекста в vector store
-- Метрики по каждой задаче и агентов, алёрты при превышении SLA
+Пакет `aiokafka` есть в `pyproject.toml`, в коде им никто не пользуется.
 
-## План развития
-- Расширение на голосовые/мультимодальные агенты
-- Поддержка сценариев «человек в петле» с мобильным приложением
-- Варианты деплоя на Kubernetes с autoscaling
+## Запуск
 
+```bash
+poetry install
+poetry run uvicorn app.main:app --reload
+poetry run pytest
+```
+
+## Roadmap
+
+Kafka как шина между агентами, vector store, фронтенд, Docker/GitHub Actions, Grafana и Sentry в репозитории не собраны.

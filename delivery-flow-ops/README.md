@@ -1,34 +1,27 @@
 # Delivery Flow Ops
 
-## Идея
-Система управления доставкой и интеграциями для продуктовой команды: пайплайны деплоя, проверки качества, координация релизов и обратная связь от пользователей.
+API релизов на FastAPI и Celery-воркер шагов пайплайна. Уведомление в Slack — функция-заглушка.
 
-## Ключевые инструменты
-- FastAPI + gRPC (для межсервисных коммуникаций)
-- PostgreSQL (основное хранилище), Redis (кэш и очереди)
-- Celery + Redis Queue для фоновых задач
-- GitHub Actions / GitLab CI для CI/CD
-- Terraform + Ansible для инфраструктуры
-- Traefik/Nginx, Docker, docker-compose
-- Prometheus, Grafana, Loki, Sentry, OpenTelemetry
-- pytest, mypy, ruff, coverage, pre-commit
+## Стек в коде
 
-## Структура
-- `services/orchestrator`: управление пайплайнами релизов и интеграциями
-- `services/quality`: автоматические проверки, интеграция с pytest/mypy/ruff
-- `services/feedback`: сбор обратной связи и аналитика
-- `ci/`: шаблоны GitHub Actions/GitLab CI
-- `terraform/`: инфраструктура, сети, БД, мониторинг
-- `tests/`: интеграционные и e2e сценарии
+- Python 3.11, FastAPI, Pydantic, Uvicorn
+- Celery
+- Настройки PostgreSQL и Redis
+- `prometheus-client`
+- `pytest` в зависимостях API
 
-## MVP-функциональность
-- Создание и визуализация пайплайнов доставки (со статусами)
-- Автоматические проверки качества с интеграцией в пайплайн
-- Сбор метрик по релизам и SLA команд
-- Slack/Telegram уведомления о прогрессе релиза и инцидентах
+Каталогов `terraform/`, `ci/`, `services/orchestrator`, `services/quality` и `services/feedback` нет. gRPC в коде нет.
 
-## План развития
-- Поддержка стратегий Blue/Green, Canary, Feature Flags
-- AI-помощник для release notes и анализа фидбека
-- Автомасштабирование пайплайнов на Kubernetes
+## Запуск
 
+```bash
+cd services/api
+poetry install
+poetry run uvicorn app.main:app --reload
+```
+
+Воркер лежит в `services/tasks` и ожидает брокер Celery из настроек.
+
+## Roadmap
+
+Terraform, Ansible, gRPC, Docker, GitHub Actions и дашборды Grafana в репозиторий не входят.
