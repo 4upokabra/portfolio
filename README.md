@@ -2,6 +2,20 @@
 
 Демонстрационные backend-сервисы на Python. Это каркасы: FastAPI, настройки через окружение и заглушки внешних API. Они показывают структуру кода, а не боевой деплой.
 
+## Новые проекты
+
+Полноценные проекты со схемой, запуском через `docker compose up`, тестами, CI и цифрами из настоящих прогонов:
+
+- [event-ingest](https://github.com/4upokabra/event-ingest): приём событий на FastAPI через Redis Streams в ClickHouse, нагрузочные тесты k6, отказоустойчивость.
+- [llm-gateway](https://github.com/4upokabra/llm-gateway): шлюз к LLM с роутингом, fallback, circuit breaker, кэшем и RAG на pgvector.
+- [insights-web](https://github.com/4upokabra/insights-web): фронтенд на Next.js 15 и TypeScript к двум сервисам выше.
+- [legacy-to-fastapi](https://github.com/4upokabra/legacy-to-fastapi): перенос модуля с Perl на FastAPI (strangler fig, golden master, shadow traffic).
+- [go-notify](https://github.com/4upokabra/go-notify): сервис уведомлений на Go: Kafka, gRPC, Helm, деплой в kind.
+- [data-platform-lite](https://github.com/4upokabra/data-platform-lite): ETL на Airflow и ClickHouse с проверками качества.
+- [price-crawler](https://github.com/4upokabra/price-crawler): краулер цен на Scrapy и Playwright.
+
+Сервисы ниже — более ранние учебные каркасы.
+
 ## Проекты
 
 - `agent-fusion-hub/` — HTTP API для регистрации агентов и запуска сценариев.
